@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131d">
+  <title>Starlight Bastion — Astral Defense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Starlight Bastion home"><span class="brand-mark">✦</span><span>STARLIGHT<span class="brand-sub">BASTION</span></span></a>
+      <div class="side-label">COMMAND</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="battle"><span class="nav-icon">▦</span>Battle <span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="operators"><span class="nav-icon">♙</span>Operators <span class="nav-count" id="roster-count">04</span></button>
+        <button class="nav-item" data-view="recruit"><span class="nav-icon">✧</span>Recruit <span class="nav-new">NEW</span></button>
+        <button class="nav-item" data-view="archive"><span class="nav-icon">▤</span>Archive</button>
+      </nav>
+      <div class="side-divider"></div>
+      <div class="side-label">YOUR SQUAD</div>
+      <div class="squad-list" id="squad-list"></div>
+      <div class="sidebar-bottom">
+        <div class="commander-card"><div class="commander-avatar">✦</div><div><strong>Commander</strong><small>Level 12 · Vanguard</small></div><span class="online-dot"></span></div>
+        <div class="side-footer"><span>v1.04.27</span><span>◈ GLOBAL · EN</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✦</span> STARLIGHT</div>
+        <div class="breadcrumb"><span>OPERATIONS</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">BATTLEFRONT</strong></div>
+        <div class="resource-bar">
+          <div class="resource"><span class="resource-glyph crystal">◈</span><strong id="crystal-count">1,240</strong><button class="resource-plus" data-view="recruit">+</button></div>
+          <div class="resource"><span class="resource-glyph coin">◉</span><strong id="coin-count">2,850</strong><button class="resource-plus" id="coin-plus" title="Earn credits">+</button></div>
+          <button class="profile-button" aria-label="Commander profile">A</button>
+        </div>
+      </header>
+
+      <section class="screen active" id="battle-screen">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>THE ECLIPSE FRONTIER</div><h1>Battlefront</h1><p class="page-copy">The rift is widening. Hold the line, Commander.</p></div><div class="season-tag"><span class="season-star">✧</span><div><small>SEASON 04</small><strong>Winds of Aether</strong></div><span class="season-arrow">↗</span></div></div>
+        <div class="game-layout">
+          <section class="battle-column">
+            <article class="stage-card">
+              <div class="stage-top"><div class="stage-meta"><span class="chapter-tag">CHAPTER 01</span><span class="stage-separator">·</span><span id="stage-region">THE VERDANT VEIL</span></div><button class="chapter-select" id="chapter-select">STORY MAP <span>⌄</span></button></div>
+              <div class="stage-title-row"><div><h2 id="stage-title">01-03 <span>·</span> Moonlit Causeway</h2><div class="stage-subtitle"><span class="stage-status"><i></i> DEPLOYMENT READY</span><span class="stage-weather" id="stage-weather">☾ &nbsp;Clear night</span></div></div><div class="stage-reward"><span class="reward-icon">◈</span><span><small>FIRST CLEAR</small><strong>+120 <em>✦</em></strong></span></div></div>
+              <div class="battlefield-wrap"><canvas id="battlefield" width="480" height="270" aria-label="Pixel art tower defense battlefield"></canvas><div class="canvas-vignette"></div><div class="canvas-top-hud"><div class="hud-pill"><span class="hud-heart">♥</span><span id="lives">20</span><small>CORE</small></div><div class="hud-pill wave-pill"><span class="wave-kicker">WAVE</span><strong id="wave-count">0</strong><span class="wave-total">/ 5</span></div><div class="hud-pill enemy-pill"><span class="enemy-dot"></span><span id="enemy-count">0</span><small>HOSTILES</small></div></div><div class="canvas-alert" id="canvas-alert">SELECT AN OPERATOR TO DEPLOY</div><div class="canvas-bottom-hud"><span>◈ <span id="battle-credits">450</span></span><span id="battle-hint">CLICK A TILE TO DEPLOY</span><span class="fps-indicator"><i></i> LIVE</span></div><div class="battle-overlay" id="battle-overlay"><div class="overlay-sigil">✦</div><strong>FIELD CLEAR</strong><span>Every star finds its way home.</span><button id="next-stage">CONTINUE →</button></div></div>
+              <div class="battle-controls"><div class="control-left"><button class="icon-control" id="pause-btn" title="Pause">Ⅱ</button><button class="speed-control active" data-speed="1">1×</button><button class="speed-control" data-speed="2">2×</button><span class="control-divider"></span><span class="control-tip">⌖ <span>Deploy an operator on a glowing tile</span></span></div><button class="launch-btn" id="launch-btn"><span class="launch-icon">▶</span><span id="launch-label">BEGIN OPERATION</span><span class="launch-key">↵</span></button></div>
+            </article>
+            <div class="roster-section"><div class="section-heading"><div><h3>Deployment roster</h3><span>Choose your formation · <b id="deployed-label">0 / 4 deployed</b></span></div><button class="manage-link" data-view="operators">MANAGE SQUAD <span>↗</span></button></div><div class="operator-cards" id="operator-cards"></div></div>
+          </section>
+          <aside class="mission-column">
+            <article class="mission-card"><div class="mission-card-head"><span class="card-overline">OPERATION BRIEF</span><span class="brief-icon">⌑</span></div><div class="mission-badge">◈ &nbsp;MAIN STORY</div><h3 id="brief-title">Moonlit<br>Causeway</h3><p id="brief-copy">Scouts report a cluster of Riftlings moving through the old pilgrim road. Keep them away from the relay shrine.</p><div class="brief-rule"></div><div class="mission-objective"><div class="objective-icon">◎</div><div><small>MISSION OBJECTIVE</small><strong>Prevent enemies breaching the core</strong></div></div><div class="brief-rule"></div><div class="threat-row"><span>THREAT LEVEL</span><div class="threat-bars"><i></i><i></i><i></i><i></i><i class="muted"></i></div><strong id="threat-rating">2</strong></div><div class="mission-reward"><div><small>REWARDS</small><span>✧ First clear bonus</span></div><div class="reward-coins">◉ 120</div></div></article>
+            <article class="intel-card"><div class="intel-icon">✦</div><div><small>FIELD INTEL</small><p>Place <b>Rangers</b> on high ground for longer range. Remember to upgrade them between waves.</p></div><span class="intel-spark">✧</span></article>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>✦ &nbsp;THE STARS ARE WITH YOU, COMMANDER</span><span>ASTRAL DEFENSE NETWORK &nbsp;·&nbsp; 2247</span></footer>
+      </section>
+
+      <section class="screen secondary-screen" id="recruit-screen"><div class="secondary-heading"><div class="eyebrow"><span class="eyebrow-line"></span>ASTRAL GATE · LIMITED BANNER</div><h1>Starlight <span>Recruitment</span></h1><p>Call a new star to your squad. Every signal holds a promise.</p></div><div class="banner-card"><div class="banner-noise"></div><div class="banner-copy"><span class="limited-tag">✦ &nbsp;FEATURED OPERATOR · 6 DAYS LEFT</span><h2>Where the<br>Comet Falls</h2><p>Rate-up signal for legendary operators</p><div class="banner-feature"><span class="feature-portrait">✧</span><span><small>RATE UP</small><strong>LYRA · STARSEER</strong></span><span class="feature-rarity">★★★★★</span></div></div><div class="banner-art"><div class="banner-moon"></div><div class="banner-silhouette">✦</div><div class="banner-orbit orbit-one"></div><div class="banner-orbit orbit-two"></div><span class="banner-spark spark-one">✧</span><span class="banner-spark spark-two">✦</span><span class="banner-spark spark-three">✧</span></div></div><div class="recruit-bottom"><div class="rates-card"><span class="card-overline">SIGNAL RATES</span><div class="rate-row"><span>★★★★★ Legendary</span><strong>5%</strong></div><div class="rate-row"><span>★★★★ Rare</span><strong>25%</strong></div><div class="rate-row"><span>★★★ Standard</span><strong>70%</strong></div><small>10-pull guarantees at least one Rare operator.</small></div><div class="pull-card"><div><h3>Make a signal</h3><p>All signals have a chance to discover new operators.</p></div><div class="pull-actions"><button class="pull-button single" id="single-pull"><span>✧</span><span>Signal ×1<small>160 ◈</small></span></button><button class="pull-button ten" id="ten-pull"><span>✦</span><span>Signal ×10<small>1,600 ◈ <i>BEST VALUE</i></small></span></button></div></div></div></section>
+
+      <section class="screen secondary-screen" id="operators-screen"><div class="secondary-heading"><div class="eyebrow"><span class="eyebrow-line"></span>PERSONNEL FILES</div><h1>Operator <span>Archive</span></h1><p>Your trusted stars, ready for the next deployment.</p></div><div class="archive-grid" id="archive-grid"></div></section>
+
+      <section class="screen secondary-screen" id="archive-screen"><div class="secondary-heading"><div class="eyebrow"><span class="eyebrow-line"></span>FIELD RECORDS</div><h1>Story <span>Archive</span></h1><p>Every battle is a page in the story we're writing together.</p></div><div class="story-list" id="story-list"></div></section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modal-close">×</button><div class="modal-sigil">✦</div><div class="eyebrow">STORY MAP · CHAPTER SELECT</div><h2>Choose a destination</h2><p class="modal-copy">The journey begins where the first stars fell.</p><div class="chapter-list" id="chapter-list"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="game.js"></script>
+</body>
+</html>
